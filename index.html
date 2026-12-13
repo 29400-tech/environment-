@@ -14,11 +14,7 @@
 
 <style>
 
-* {
-
-    box-sizing: border-box;
-
-}
+* { box-sizing: border-box; }
 
 body {
 
@@ -58,21 +54,101 @@ header {
 
 }
 
-header h1 {
+header h1 { margin: 0 0 8px; font-size: 25px; }
 
-    margin: 0 0 8px;
+header p { margin: 0; font-size: 14px; }
 
-    font-size: 25px;
+button {
+
+    border: none;
+
+    color: white;
+
+    padding: 10px 14px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    margin: 2px;
 
 }
 
-header p {
+button:disabled { opacity: .5; cursor: wait; }
 
-    margin: 0;
+.primary { background: #237a57; }
+
+.edit { background: #2878c7; }
+
+.status-btn { background: #d18a16; }
+
+.delete { background: #d94343; }
+
+.cancel { background: #777; }
+
+.form-container, .edit-container, .table-container {
+
+    background: white;
+
+    padding: 20px;
+
+    border-radius: 12px;
+
+    margin-bottom: 20px;
+
+    box-shadow: 0 3px 12px rgba(0,0,0,.05);
+
+}
+
+h2 { color: #237a57; font-size: 20px; }
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label {
+
+    display: block;
+
+    margin-bottom: 7px;
 
     font-size: 14px;
 
+    font-weight: bold;
+
 }
+
+input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border: 1px solid #ccd8d0;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+}
+
+.field-error {
+
+    display: block;
+
+    color: #c62828;
+
+    font-size: 12px;
+
+    margin-top: 5px;
+
+}
+
+.form-status { margin-top: 12px; font-size: 14px; }
+
+.success { color: #237a57; }
+
+.fail { color: #c62828; }
 
 .toolbar {
 
@@ -90,45 +166,7 @@ header p {
 
 }
 
-.count {
-
-    color: #52665a;
-
-    font-size: 14px;
-
-}
-
-button {
-
-    border: none;
-
-    background: #237a57;
-
-    color: white;
-
-    padding: 11px 18px;
-
-    border-radius: 8px;
-
-    font-size: 14px;
-
-    cursor: pointer;
-
-}
-
-button:hover {
-
-    background: #185c40;
-
-}
-
-button:disabled {
-
-    opacity: 0.6;
-
-    cursor: wait;
-
-}
+.count { color: #52665a; font-size: 14px; }
 
 .error {
 
@@ -150,19 +188,7 @@ button:disabled {
 
 }
 
-.table-container {
-
-    width: 100%;
-
-    background: white;
-
-    border-radius: 12px;
-
-    padding: 12px;
-
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-
-}
+.table-container { overflow-x: auto; }
 
 table {
 
@@ -176,7 +202,7 @@ table {
 
 th, td {
 
-    padding: 13px 8px;
+    padding: 11px 7px;
 
     text-align: left;
 
@@ -186,7 +212,7 @@ th, td {
 
     word-break: break-word;
 
-    font-size: 13px;
+    font-size: 12px;
 
 }
 
@@ -198,21 +224,7 @@ th {
 
 }
 
-th:nth-child(1) { width: 9%; }
-
-th:nth-child(2) { width: 21%; }
-
-th:nth-child(3) { width: 22%; }
-
-th:nth-child(4) { width: 18%; }
-
-th:nth-child(5) { width: 30%; }
-
-tr:hover td {
-
-    background: #f7fbf8;
-
-}
+td:last-child { text-align: center; }
 
 .loading, .empty {
 
@@ -221,6 +233,30 @@ tr:hover td {
     padding: 30px;
 
     color: #718078;
+
+}
+
+.status-label {
+
+    display: inline-block;
+
+    padding: 5px 7px;
+
+    border-radius: 6px;
+
+    background: #fff1d6;
+
+    color: #946000;
+
+    font-size: 11px;
+
+}
+
+.status-done {
+
+    background: #dff4e7;
+
+    color: #237a57;
 
 }
 
@@ -236,151 +272,19 @@ footer {
 
 }
 
-/* ฟอร์มเพิ่มข้อมูล */
+@media(max-width:700px) {
 
-.form-container {
+    body { padding: 10px; }
 
-    background: white;
+    header { padding: 18px; }
 
-    padding: 20px;
+    header h1 { font-size: 20px; }
 
-    border-radius: 12px;
+    .form-container, .edit-container { padding: 14px; }
 
-    margin-bottom: 20px;
+    th, td { padding: 8px 4px; font-size: 10px; }
 
-    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-
-}
-
-.form-container h2 {
-
-    color: #237a57;
-
-    font-size: 20px;
-
-    margin-top: 0;
-
-}
-
-.form-group {
-
-    margin-bottom: 16px;
-
-}
-
-.form-group label {
-
-    display: block;
-
-    margin-bottom: 7px;
-
-    font-size: 14px;
-
-    font-weight: bold;
-
-}
-
-.form-group input {
-
-    width: 100%;
-
-    padding: 12px;
-
-    border: 1px solid #ccd8d0;
-
-    border-radius: 8px;
-
-    font-size: 15px;
-
-    font-family: Arial, sans-serif;
-
-}
-
-.form-group input:focus {
-
-    outline: none;
-
-    border-color: #237a57;
-
-    box-shadow: 0 0 0 2px rgba(35,122,87,0.12);
-
-}
-
-.field-error {
-
-    display: block;
-
-    color: #c62828;
-
-    font-size: 12px;
-
-    margin-top: 5px;
-
-    min-height: 15px;
-
-}
-
-.form-status {
-
-    margin-top: 12px;
-
-    font-size: 14px;
-
-    overflow-wrap: anywhere;
-
-}
-
-.success-message {
-
-    color: #237a57;
-
-}
-
-.form-error {
-
-    color: #c62828;
-
-}
-
-@media (max-width: 600px) {
-
-    body {
-
-        padding: 10px;
-
-    }
-
-    header {
-
-        padding: 18px;
-
-    }
-
-    header h1 {
-
-        font-size: 20px;
-
-    }
-
-    .table-container {
-
-        padding: 5px;
-
-    }
-
-    th, td {
-
-        padding: 9px 4px;
-
-        font-size: 11px;
-
-    }
-
-    .form-container {
-
-        padding: 15px;
-
-    }
+    table { min-width: 850px; }
 
 }
 
@@ -400,7 +304,7 @@ footer {
 
 </header>
 
-<!-- ฟอร์มเพิ่มข้อมูลใหม่ -->
+<!-- ฟอร์มเพิ่มข้อมูล -->
 
 <div class="form-container">
 
@@ -410,19 +314,9 @@ footer {
 
         <div class="form-group">
 
-            <label for="location">Location *</label>
+            <label>Location *</label>
 
-            <input
-
-                type="text"
-
-                id="location"
-
-                placeholder="กรอกสถานที่"
-
-                autocomplete="off"
-
-            >
+            <input id="location" type="text" placeholder="กรอกสถานที่">
 
             <span class="field-error" id="locationError"></span>
 
@@ -430,19 +324,9 @@ footer {
 
         <div class="form-group">
 
-            <label for="category">Category *</label>
+            <label>Category *</label>
 
-            <input
-
-                type="text"
-
-                id="category"
-
-                placeholder="กรอกประเภทข้อมูล"
-
-                autocomplete="off"
-
-            >
+            <input id="category" type="text" placeholder="กรอกประเภทข้อมูล">
 
             <span class="field-error" id="categoryError"></span>
 
@@ -450,47 +334,91 @@ footer {
 
         <div class="form-group">
 
-            <label for="value">Value *</label>
+            <label>Value *</label>
 
-            <input
-
-                type="number"
-
-                id="value"
-
-                placeholder="กรอกค่าที่วัดได้"
-
-                step="any"
-
-            >
+            <input id="value" type="number" step="any" placeholder="กรอกค่าที่วัดได้">
 
             <span class="field-error" id="valueError"></span>
 
         </div>
 
-        <button type="submit" id="saveButton">
+        <button class="primary" type="submit" id="saveButton">
 
             💾 บันทึกข้อมูล
 
         </button>
 
-        <div class="form-status" id="formStatus"></div>
+        <div id="formStatus" class="form-status"></div>
 
     </form>
 
 </div>
 
-<!-- ส่วนแสดงรายการเดิม -->
+<!-- ฟอร์มแก้ไข -->
+
+<div class="edit-container" id="editContainer" style="display:none;">
+
+    <h2>✏️ แก้ไขข้อมูล</h2>
+
+    <form id="editForm" novalidate>
+
+        <input type="hidden" id="editId">
+
+        <div class="form-group">
+
+            <label>Location *</label>
+
+            <input id="editLocation" type="text">
+
+            <span class="field-error" id="editLocationError"></span>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Category *</label>
+
+            <input id="editCategory" type="text">
+
+            <span class="field-error" id="editCategoryError"></span>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Value *</label>
+
+            <input id="editValue" type="number" step="any">
+
+            <span class="field-error" id="editValueError"></span>
+
+        </div>
+
+        <button class="primary" type="submit" id="updateButton">
+
+            บันทึกการแก้ไข
+
+        </button>
+
+        <button class="cancel" type="button" onclick="closeEdit()">
+
+            ยกเลิก
+
+        </button>
+
+        <div id="editStatus" class="form-status"></div>
+
+    </form>
+
+</div>
+
+<!-- ตารางข้อมูล -->
 
 <div class="toolbar">
 
-    <div class="count" id="count">
+    <div class="count" id="count">จำนวนข้อมูล: 0 รายการ</div>
 
-        จำนวนข้อมูล: 0 รายการ
-
-    </div>
-
-    <button id="reloadButton" onclick="loadData()">
+    <button class="primary" onclick="loadData()" id="reloadButton">
 
         ↻ โหลดข้อมูลใหม่
 
@@ -502,11 +430,7 @@ footer {
 
 <div class="table-container">
 
-    <div class="loading" id="loading">
-
-        กำลังโหลดข้อมูล...
-
-    </div>
+    <div class="loading" id="loading">กำลังโหลดข้อมูล...</div>
 
     <table id="dataTable" style="display:none;">
 
@@ -523,6 +447,10 @@ footer {
                 <th>Value</th>
 
                 <th>Recorded At</th>
+
+                <th>Status</th>
+
+                <th>จัดการ</th>
 
             </tr>
 
@@ -550,7 +478,7 @@ footer {
 
 <script>
 
-// Supabase Configuration (ค่าเดิม)
+// Supabase Configuration
 
 const SUPABASE_URL =
 
@@ -562,31 +490,69 @@ const SUPABASE_KEY =
 
 const TABLE_NAME = "borrow";
 
-// ===============================
+// ฟังก์ชันเรียก Supabase
 
-// ระบบตรวจสอบช่องกรอกข้อมูล
+async function apiRequest(url, method = "GET", body = null) {
 
-// ===============================
+    const headers = {
 
-function validateForm() {
+        "apikey": SUPABASE_KEY,
 
-    const location = document.getElementById("location").value.trim();
+        "Authorization": `Bearer ${SUPABASE_KEY}`,
 
-    const category = document.getElementById("category").value.trim();
+        "Content-Type": "application/json"
 
-    const value = document.getElementById("value").value.trim();
+    };
 
-    document.getElementById("locationError").textContent = "";
+    if (method === "POST" || method === "PATCH") {
 
-    document.getElementById("categoryError").textContent = "";
+        headers["Prefer"] = "return=minimal";
 
-    document.getElementById("valueError").textContent = "";
+    }
+
+    const response = await fetch(url, {
+
+        method,
+
+        headers,
+
+        body: body === null ? null : JSON.stringify(body)
+
+    });
+
+    if (!response.ok) {
+
+        const message = await response.text();
+
+        throw new Error(`HTTP ${response.status}: ${message}`);
+
+    }
+
+    return response;
+
+}
+
+// ตรวจสอบฟอร์ม
+
+function validateFields(prefix = "") {
+
+    const location = document.getElementById(prefix + "location").value.trim();
+
+    const category = document.getElementById(prefix + "category").value.trim();
+
+    const value = document.getElementById(prefix + "value").value.trim();
+
+    document.getElementById(prefix + "locationError").textContent = "";
+
+    document.getElementById(prefix + "categoryError").textContent = "";
+
+    document.getElementById(prefix + "valueError").textContent = "";
 
     let valid = true;
 
     if (!location) {
 
-        document.getElementById("locationError").textContent =
+        document.getElementById(prefix + "locationError").textContent =
 
             "กรุณากรอก Location";
 
@@ -596,7 +562,7 @@ function validateForm() {
 
     if (!category) {
 
-        document.getElementById("categoryError").textContent =
+        document.getElementById(prefix + "categoryError").textContent =
 
             "กรุณากรอก Category";
 
@@ -606,7 +572,7 @@ function validateForm() {
 
     if (value === "") {
 
-        document.getElementById("valueError").textContent =
+        document.getElementById(prefix + "valueError").textContent =
 
             "กรุณากรอก Value";
 
@@ -614,7 +580,7 @@ function validateForm() {
 
     } else if (!Number.isFinite(Number(value))) {
 
-        document.getElementById("valueError").textContent =
+        document.getElementById(prefix + "valueError").textContent =
 
             "กรุณากรอกตัวเลขที่ถูกต้อง";
 
@@ -626,141 +592,261 @@ function validateForm() {
 
 }
 
-// ===============================
+// เพิ่มข้อมูล
 
-// ระบบเพิ่มข้อมูลลง Supabase
+document.getElementById("addForm").addEventListener("submit", async function(e) {
 
-// ===============================
+    e.preventDefault();
 
-document.getElementById("addForm").addEventListener(
+    const button = document.getElementById("saveButton");
 
-    "submit",
+    const status = document.getElementById("formStatus");
 
-    async function(event) {
+    status.textContent = "";
 
-        event.preventDefault();
+    if (!validateFields()) {
 
-        const status = document.getElementById("formStatus");
+        status.textContent = "กรุณากรอกข้อมูลให้ครบ";
 
-        const button = document.getElementById("saveButton");
+        status.className = "form-status fail";
 
-        status.textContent = "";
-
-        status.className = "form-status";
-
-        if (!validateForm()) {
-
-            status.textContent = "กรุณาตรวจสอบข้อมูลให้ครบถ้วน";
-
-            status.classList.add("form-error");
-
-            return;
-
-        }
-
-        const location =
-
-            document.getElementById("location").value.trim();
-
-        const category =
-
-            document.getElementById("category").value.trim();
-
-        const value =
-
-            Number(document.getElementById("value").value);
-
-        button.disabled = true;
-
-        button.textContent = "กำลังบันทึก...";
-
-        try {
-
-            const response = await fetch(
-
-                `${SUPABASE_URL}/rest/v1/${TABLE_NAME}`,
-
-                {
-
-                    method: "POST",
-
-                    headers: {
-
-                        "apikey": SUPABASE_KEY,
-
-                        "Authorization": `Bearer ${SUPABASE_KEY}`,
-
-                        "Content-Type": "application/json",
-
-                        "Prefer": "return=minimal"
-
-                    },
-
-                    body: JSON.stringify({
-
-                        location: location,
-
-                        category: category,
-
-                        value: value,
-
-                        recorded_at: new Date().toISOString()
-
-                    })
-
-                }
-
-            );
-
-            if (!response.ok) {
-
-                const message = await response.text();
-
-                throw new Error(
-
-                    `HTTP ${response.status}: ${message}`
-
-                );
-
-            }
-
-            status.textContent = "บันทึกข้อมูลสำเร็จ!";
-
-            status.classList.add("success-message");
-
-            document.getElementById("addForm").reset();
-
-            // โหลดรายการใหม่หลังบันทึกสำเร็จ
-
-            await loadData();
-
-        } catch (err) {
-
-            status.textContent =
-
-                "บันทึกไม่สำเร็จ: " + err.message;
-
-            status.classList.add("form-error");
-
-            console.error(err);
-
-        } finally {
-
-            button.disabled = false;
-
-            button.textContent = "💾 บันทึกข้อมูล";
-
-        }
+        return;
 
     }
 
-);
+    button.disabled = true;
 
-// ===============================
+    try {
 
-// โหลดข้อมูลจาก Supabase (ระบบเดิม)
+        await apiRequest(
 
-// ===============================
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}`,
+
+            "POST",
+
+            {
+
+                location: document.getElementById("location").value.trim(),
+
+                category: document.getElementById("category").value.trim(),
+
+                value: Number(document.getElementById("value").value),
+
+                recorded_at: new Date().toISOString(),
+
+                status: "รอตรวจสอบ"
+
+            }
+
+        );
+
+        status.textContent = "บันทึกข้อมูลสำเร็จ!";
+
+        status.className = "form-status success";
+
+        this.reset();
+
+        await loadData();
+
+    } catch (err) {
+
+        status.textContent = "บันทึกไม่สำเร็จ: " + err.message;
+
+        status.className = "form-status fail";
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
+
+// เปิดฟอร์มแก้ไขพร้อมค่าเดิม
+
+function openEdit(item) {
+
+    document.getElementById("editId").value = item.id;
+
+    document.getElementById("editLocation").value = item.location ?? "";
+
+    document.getElementById("editCategory").value = item.category ?? "";
+
+    document.getElementById("editValue").value = item.value ?? "";
+
+    document.getElementById("editStatus").textContent = "";
+
+    ["editLocationError", "editCategoryError", "editValueError"].forEach(id => {
+
+        document.getElementById(id).textContent = "";
+
+    });
+
+    const panel = document.getElementById("editContainer");
+
+    panel.style.display = "block";
+
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+}
+
+// ปิดฟอร์มแก้ไข
+
+function closeEdit() {
+
+    document.getElementById("editContainer").style.display = "none";
+
+    document.getElementById("editForm").reset();
+
+}
+
+// บันทึกการแก้ไข
+
+document.getElementById("editForm").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const button = document.getElementById("updateButton");
+
+    const status = document.getElementById("editStatus");
+
+    status.textContent = "";
+
+    if (!validateFields("edit")) {
+
+        status.textContent = "กรุณาตรวจสอบข้อมูล";
+
+        status.className = "form-status fail";
+
+        return;
+
+    }
+
+    const id = document.getElementById("editId").value;
+
+    button.disabled = true;
+
+    try {
+
+        await apiRequest(
+
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`,
+
+            "PATCH",
+
+            {
+
+                location: document.getElementById("editLocation").value.trim(),
+
+                category: document.getElementById("editCategory").value.trim(),
+
+                value: Number(document.getElementById("editValue").value)
+
+            }
+
+        );
+
+        status.textContent = "แก้ไขข้อมูลสำเร็จ!";
+
+        status.className = "form-status success";
+
+        await loadData();
+
+        closeEdit();
+
+    } catch (err) {
+
+        status.textContent = "แก้ไขไม่สำเร็จ: " + err.message;
+
+        status.className = "form-status fail";
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
+
+// เปลี่ยนสถานะ
+
+async function changeStatus(item) {
+
+    const oldStatus = item.status || "รอตรวจสอบ";
+
+    const newStatus =
+
+        oldStatus === "ตรวจสอบแล้ว"
+
+        ? "รอตรวจสอบ"
+
+        : "ตรวจสอบแล้ว";
+
+    if (!confirm(
+
+        `ต้องการเปลี่ยนสถานะ ID ${item.id} เป็น "${newStatus}" หรือไม่?`
+
+    )) return;
+
+    try {
+
+        await apiRequest(
+
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(item.id)}`,
+
+            "PATCH",
+
+            { status: newStatus }
+
+        );
+
+        await loadData();
+
+        alert("เปลี่ยนสถานะสำเร็จ!");
+
+    } catch (err) {
+
+        alert("เปลี่ยนสถานะไม่สำเร็จ: " + err.message);
+
+    }
+
+}
+
+// ลบข้อมูล
+
+async function deleteData(item) {
+
+    const confirmed = confirm(
+
+        `ยืนยันการลบข้อมูล ID ${item.id} หรือไม่?\nการลบนี้ไม่สามารถย้อนกลับได้`
+
+    );
+
+    if (!confirmed) return;
+
+    try {
+
+        await apiRequest(
+
+            `${SUPABASE_URL}/rest/v1/${TABLE_NAME}?id=eq.${encodeURIComponent(item.id)}`,
+
+            "DELETE"
+
+        );
+
+        alert("ลบข้อมูลสำเร็จ!");
+
+        await loadData();
+
+    } catch (err) {
+
+        alert("ลบข้อมูลไม่สำเร็จ: " + err.message);
+
+    }
+
+}
+
+// โหลดข้อมูล
 
 async function loadData() {
 
@@ -796,43 +882,15 @@ async function loadData() {
 
             `${SUPABASE_URL}/rest/v1/${TABLE_NAME}` +
 
-            `?select=id,location,category,value,recorded_at` +
+            `?select=id,location,category,value,recorded_at,status` +
 
             `&order=recorded_at.desc`;
 
-        const response = await fetch(url, {
-
-            method: "GET",
-
-            headers: {
-
-                "apikey": SUPABASE_KEY,
-
-                "Authorization": `Bearer ${SUPABASE_KEY}`,
-
-                "Content-Type": "application/json"
-
-            }
-
-        });
-
-        if (!response.ok) {
-
-            const message = await response.text();
-
-            throw new Error(
-
-                `HTTP ${response.status}: ${message}`
-
-            );
-
-        }
+        const response = await apiRequest(url);
 
         const data = await response.json();
 
-        count.textContent =
-
-            `จำนวนข้อมูล: ${data.length} รายการ`;
+        count.textContent = `จำนวนข้อมูล: ${data.length} รายการ`;
 
         if (data.length === 0) {
 
@@ -874,6 +932,64 @@ async function loadData() {
 
                 });
 
+                // สถานะ
+
+                const statusCell = document.createElement("td");
+
+                const statusLabel = document.createElement("span");
+
+                const currentStatus = item.status || "รอตรวจสอบ";
+
+                statusLabel.textContent = currentStatus;
+
+                statusLabel.className =
+
+                    currentStatus === "ตรวจสอบแล้ว"
+
+                    ? "status-label status-done"
+
+                    : "status-label";
+
+                statusCell.appendChild(statusLabel);
+
+                row.appendChild(statusCell);
+
+                // ปุ่มจัดการ
+
+                const actionCell = document.createElement("td");
+
+                const editButton = document.createElement("button");
+
+                editButton.className = "edit";
+
+                editButton.textContent = "✏️ แก้ไข";
+
+                editButton.addEventListener("click", () => openEdit(item));
+
+                const statusButton = document.createElement("button");
+
+                statusButton.className = "status-btn";
+
+                statusButton.textContent = "🔄 สถานะ";
+
+                statusButton.addEventListener("click", () => changeStatus(item));
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.className = "delete";
+
+                deleteButton.textContent = "🗑️ ลบ";
+
+                deleteButton.addEventListener("click", () => deleteData(item));
+
+                actionCell.appendChild(editButton);
+
+                actionCell.appendChild(statusButton);
+
+                actionCell.appendChild(deleteButton);
+
+                row.appendChild(actionCell);
+
                 tbody.appendChild(row);
 
             });
@@ -886,9 +1002,7 @@ async function loadData() {
 
         error.style.display = "block";
 
-        error.textContent =
-
-            "เกิดข้อผิดพลาด: " + err.message;
+        error.textContent = "เกิดข้อผิดพลาด: " + err.message;
 
         count.textContent = "ไม่สามารถโหลดข้อมูลได้";
 
@@ -904,11 +1018,7 @@ async function loadData() {
 
 }
 
-// ===============================
-
-// จัดรูปแบบวันที่ (ระบบเดิม)
-
-// ===============================
+// จัดรูปแบบวันที่
 
 function formatDate(value) {
 
@@ -916,11 +1026,7 @@ function formatDate(value) {
 
     const date = new Date(value);
 
-    if (isNaN(date.getTime())) {
-
-        return value;
-
-    }
+    if (isNaN(date.getTime())) return value;
 
     return date.toLocaleString("th-TH", {
 
@@ -932,7 +1038,7 @@ function formatDate(value) {
 
 }
 
-// เริ่มโหลดข้อมูลเมื่อเปิดหน้าเว็บ
+// เริ่มต้นเว็บไซต์
 
 loadData();
 
